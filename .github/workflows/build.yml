@@ -5,6 +5,9 @@ on:
     branches: [ main, master ]
   workflow_dispatch:
 
+env:
+  EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -33,11 +36,13 @@ jobs:
       - name: 📦 Install dependencies
         run: npm install
 
+      - name: 🔑 Verify Expo Login
+        run: npx eas-cli whoami
+
       - name: 🚀 Build Android APK (Preview)
-        run: eas build --platform android --profile preview --local --output ./build/PathQuest.apk
+        run: npx eas-cli build --platform android --profile preview --local --output ./build/PathQuest.apk --non-interactive
         env:
           EAS_NO_VCS: 1
-          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: 📤 Upload Artifact
         uses: actions/upload-artifact@v4
