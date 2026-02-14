@@ -18,6 +18,12 @@ jobs:
           node-version: 20
           cache: 'npm'
 
+      - name: ☕ Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: 🏗 Setup EAS
         uses: expo/expo-github-action@v8
         with:
@@ -31,6 +37,7 @@ jobs:
         run: eas build --platform android --profile preview --local --output ./build/PathQuest.apk
         env:
           EAS_NO_VCS: 1
+          EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
 
       - name: 📤 Upload Artifact
         uses: actions/upload-artifact@v4
