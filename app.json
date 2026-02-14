@@ -1,0 +1,29 @@
+{
+    "expo": {
+        "name": "PathQuest",
+        "slug": "pedometer-gamified",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "userInterfaceStyle": "dark",
+        "ios": {
+            "supportsTablet": true,
+            "bundleIdentifier": "com.antigravity.pathquest",
+            "infoPlist": {
+                "NSMotionUsageDescription": "Esta app requiere acceso a tus pasos para gamificar tu ejercicio.",
+                "NSLocationWhenInUseUsageDescription": "Usamos tu ubicación para mostrarte a qué lugares reales has llegado con tus pasos."
+            }
+        },
+        "android": {
+            "package": "com.antigravity.pathquest",
+            "permissions": [
+                "ACTIVITY_RECOGNITION",
+                "ACCESS_COARSE_LOCATION",
+                "ACCESS_FINE_LOCATION"
+            ]
+        },
+        "plugins": [
+            "expo-sensors",
+            "expo-location"
+        ]
+    }
+}
